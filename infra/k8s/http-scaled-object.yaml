@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: thriving-ardinghelli-9600556f46-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-west-2-backstractelb-ab13cf-coll-35496419ecd84af49be620b08527ae54/ # e.g. /infallible-naveen-... thriving-ardinghelli-9600556f46/
+  scaleTargetRef:
+    name: thriving-ardinghelli-9600556f46-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: thriving-ardinghelli-9600556f46-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
